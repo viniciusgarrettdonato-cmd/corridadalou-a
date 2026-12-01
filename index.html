@@ -1,0 +1,1548 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b36">
+<meta name="description" content="Corrida da Louça — Uma história construída por quem corre, acredita e transforma.">
+<title>Corrida da Louça | Nossa História</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #0756b5;
+  --blue-light: #2587f7;
+  --navy: #071b36;
+  --navy2: #102d50;
+  --white: #ffffff;
+  --muted: #a9b8cb;
+  --bg: #f4f7fb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* PRELOADER */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .7s, visibility .7s;
+}
+
+.preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  text-align: center;
+  color: white;
+}
+
+.loader-content img {
+  width: 125px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto 25px;
+  animation: pulse 1.5s infinite;
+}
+
+.loader-line {
+  width: 150px;
+  height: 3px;
+  background: #ffffff25;
+  overflow: hidden;
+  margin: auto;
+}
+
+.loader-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: #2587ff;
+  animation: loading 1.2s infinite;
+}
+
+@keyframes loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+
+/* HEADER */
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff20;
+  transition: background .3s, padding .3s;
+}
+
+header.scrolled {
+  position: fixed;
+  background: rgba(5, 22, 44, .96);
+  backdrop-filter: blur(15px);
+  padding: 5px 0;
+  box-shadow: 0 8px 30px #0002;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo img {
+  width: 135px;
+  height: 90px;
+  object-fit: contain;
+  transition: transform .4s;
+}
+
+.logo:hover img {
+  transform: scale(1.07);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links a {
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: #5ca7ff;
+}
+
+.nav-button {
+  padding: 13px 22px;
+  background: white;
+  color: var(--navy);
+  border-radius: 3px;
+}
+
+.menu-btn {
+  display: none;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 760px;
+  height: 100vh;
+  max-height: 950px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(4,18,38,.95) 0%, rgba(4,18,38,.75) 48%, rgba(4,18,38,.2) 100%),
+    linear-gradient(0deg, rgba(4,18,38,.75), transparent 60%),
+    url('foto2.jpeg') center 35%/cover no-repeat;
+  color: white;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: linear-gradient(90deg, var(--blue), #55a5ff, white);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #83baff;
+  margin-bottom: 25px;
+}
+
+.hero-tag::before {
+  content: "";
+  width: 35px;
+  height: 2px;
+  background: #3894ff;
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(75px, 10vw, 140px);
+  line-height: .84;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+  max-width: 850px;
+  animation: slideUp 1s both;
+}
+
+.hero h1 span {
+  color: #4099ff;
+  display: block;
+}
+
+.hero-description {
+  margin-top: 32px;
+  color: #d1dbea;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 510px;
+  animation: slideUp 1.2s both;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 35px;
+  animation: slideUp 1.4s both;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 17px 28px;
+  background: var(--blue-light);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: white;
+  color: var(--navy);
+  transform: translateY(-4px);
+}
+
+.btn-text {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero-year {
+  position: absolute;
+  right: 5%;
+  bottom: 75px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 90px;
+  font-weight: 900;
+  color: #ffffff20;
+  z-index: 2;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffffa0;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  z-index: 3;
+  animation: floating 2s infinite;
+}
+
+@keyframes floating {
+  50% { transform: translate(-50%, 8px); }
+}
+
+/* GENERAL */
+
+section {
+  padding: 110px 0;
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: .95;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.section-title span {
+  color: var(--blue);
+}
+
+.section-text {
+  color: #627188;
+  font-size: 15px;
+  line-height: 2;
+}
+
+/* INTRO */
+
+.intro {
+  background: white;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.intro-image {
+  position: relative;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: var(--blue);
+  color: white;
+  padding: 25px 30px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.intro-content .section-text {
+  margin-top: 27px;
+}
+
+.intro-content .section-text + .section-text {
+  margin-top: 15px;
+}
+
+/* MANIFESTO */
+
+.manifesto {
+  position: relative;
+  background: var(--navy);
+  color: white;
+  overflow: hidden;
+}
+
+.manifesto::before {
+  content: "LOUÇA";
+  position: absolute;
+  right: -20px;
+  bottom: -80px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 300px;
+  font-weight: 900;
+  color: #ffffff08;
+}
+
+.manifesto-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.manifesto .section-label {
+  color: #69aaff;
+}
+
+.manifesto h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(50px, 7vw, 90px);
+  line-height: .98;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.manifesto h2 span {
+  color: #4b9cff;
+}
+
+.manifesto p {
+  max-width: 620px;
+  color: #b7c7db;
+  font-size: 16px;
+  line-height: 2;
+  margin-top: 30px;
+}
+
+/* TIMELINE */
+
+.timeline-section {
+  background: var(--bg);
+}
+
+.timeline-header {
+  max-width: 650px;
+  margin-bottom: 65px;
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: #c9d8eb;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 85px;
+  margin-bottom: 65px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 13px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 6px solid #dceaff;
+  box-shadow: 0 0 0 5px white;
+}
+
+.timeline-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 55px;
+  font-weight: 900;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.timeline-item h3 {
+  font-size: 20px;
+  margin: 12px 0;
+  font-weight: 800;
+}
+
+.timeline-item p {
+  color: #66758b;
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 650px;
+}
+
+/* ORGANIZADORES */
+
+.organizers {
+  background: white;
+}
+
+.organizers-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.organizers-photo {
+  position: relative;
+}
+
+.organizers-photo img {
+  width: 100%;
+  height: 530px;
+  object-fit: cover;
+  object-position: center;
+  position: relative;
+  z-index: 1;
+}
+
+.organizers-photo::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  bottom: -15px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--blue);
+  z-index: 0;
+}
+
+.organizers-content {
+  position: relative;
+  z-index: 2;
+}
+
+.organizers-content .section-text {
+  margin-top: 25px;
+}
+
+.organizers-quote {
+  border-left: 4px solid var(--blue);
+  padding: 18px 25px;
+  margin-top: 30px;
+  background: #f3f7fc;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* INTERATIVO */
+
+.interactive-section {
+  background: #071b36;
+  color: white;
+  overflow: hidden;
+}
+
+.interactive-box {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.interactive-box .section-label {
+  color: #69aaff;
+}
+
+.interactive-box .section-title span {
+  color: #4299ff;
+}
+
+.interactive-description {
+  color: #aabbd1;
+  max-width: 550px;
+  margin: 25px auto 45px;
+  line-height: 1.9;
+}
+
+.fact-card {
+  background: #102d50;
+  border: 1px solid #ffffff18;
+  padding: 55px 35px;
+  border-radius: 8px;
+  min-height: 330px;
+  transition: opacity .3s, transform .3s;
+}
+
+.fact-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+.fact-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 35px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.fact-card p {
+  color: #b9c9dd;
+  line-height: 1.9;
+  max-width: 550px;
+  margin: auto;
+}
+
+.fact-button {
+  margin-top: 30px;
+  border: none;
+  background: #1677ec;
+  color: white;
+  padding: 17px 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.fact-button:hover {
+  background: white;
+  color: #071b36;
+  transform: translateY(-4px);
+}
+
+.fact-progress {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 25px;
+  color: #82baff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.fact-progress-line {
+  flex: 1;
+  height: 3px;
+  background: #ffffff25;
+}
+
+#factProgressBar {
+  height: 100%;
+  width: 20%;
+  background: #4299ff;
+  transition: width .4s;
+}
+
+/* VALORES */
+
+.values {
+  background: #eaf1fa;
+}
+
+.values-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.value-card {
+  padding: 40px 32px;
+  background: white;
+  border-bottom: 4px solid transparent;
+  transition: .4s;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--blue);
+  box-shadow: 0 20px 45px #102e5015;
+}
+
+.value-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 50px;
+  font-weight: 900;
+  color: #d4e4f8;
+}
+
+.value-card h3 {
+  font-size: 20px;
+  margin: 15px 0;
+  font-weight: 800;
+}
+
+.value-card p {
+  color: #708097;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* CTA */
+
+.cta {
+  background:
+    linear-gradient(90deg, rgba(5,25,52,.97), rgba(5,25,52,.8)),
+    url('foto2.jpeg') center/cover;
+  text-align: center;
+  color: white;
+}
+
+.cta h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(55px, 8vw, 95px);
+  font-weight: 900;
+  line-height: .95;
+  text-transform: uppercase;
+}
+
+.cta h2 span {
+  color: #55a4ff;
+}
+
+.cta p {
+  color: #c0d0e5;
+  max-width: 570px;
+  margin: 25px auto 35px;
+  line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+  background: #041326;
+  color: white;
+  padding: 55px 0 25px;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.footer-logo img {
+  width: 115px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.footer-description {
+  color: #899bb2;
+  font-size: 13px;
+  margin-top: 12px;
+  max-width: 350px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+
+.footer-links a:hover {
+  color: #60aaff;
+}
+
+.footer-bottom {
+  border-top: 1px solid #ffffff18;
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #8192a8;
+  font-size: 11px;
+}
+
+/* ANIMAÇÕES */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVO */
+
+@media(max-width: 850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    flex-direction: column;
+    padding: 30px;
+    gap: 25px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .intro-grid,
+  .organizers-grid {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .intro-image {
+    order: 2;
+  }
+
+  .organizers-photo {
+    max-width: 550px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 700px;
+    background-position: 58% center;
+  }
+
+  .hero-year {
+    font-size: 65px;
+  }
+
+  .image-caption {
+    right: 0;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(max-width: 500px) {
+  section {
+    padding: 80px 0;
+  }
+
+  .logo img {
+    width: 110px;
+    height: 75px;
+  }
+
+  .hero h1 {
+    font-size: 76px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .intro-image img,
+  .organizers-photo img {
+    height: 350px;
+  }
+
+  .timeline-item {
+    padding-left: 65px;
+  }
+
+  .fact-card {
+    padding: 35px 20px;
+  }
+
+  .fact-card h3 {
+    font-size: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .hero-year {
+    font-size: 45px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CARREGAMENTO -->
+<div class="preloader" id="preloader">
+  <div class="loader-content">
+    <img src="logo.png" alt="Corrida da Louça">
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<header id="header">
+  <div class="container navbar">
+
+    <a href="#inicio" class="logo">
+      <img src="logo.png" alt="Logo Corrida da Louça">
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#historia">Nossa história</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#organizadores">Organizadores</a>
+      <a href="#valores">Propósito</a>
+      <a href="#contato" class="nav-button">Conheça o projeto</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<!-- CAPA -->
+<section class="hero" id="inicio">
+
+  <div class="container hero-content">
+
+    <div class="hero-tag">
+      Uma história feita por quem corre
+    </div>
+
+    <h1>
+      MAIS QUE<br>
+      UMA <span>CORRIDA.</span>
+    </h1>
+
+    <p class="hero-description">
+      Uma ideia que saiu do papel, ganhou as ruas e se transformou
+      em um movimento. Conheça a história da Corrida da Louça.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#historia" class="btn-primary">
+        Conheça nossa história ↗
+      </a>
+
+      <a href="#trajetoria" class="btn-text">
+        Nossa trajetória ↓
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-year">CAMPO LARGO • PR</div>
+
+  <div class="scroll-indicator">ROLE PARA DESCOBRIR ↓</div>
+
+</section>
+
+<!-- HISTÓRIA -->
+<section class="intro" id="historia">
+
+  <div class="container intro-grid">
+
+    <div class="intro-content reveal">
+
+      <div class="section-label">Onde tudo começou</div>
+
+      <h2 class="section-title">
+        UMA IDEIA.<br>
+        UM PROPÓSITO.<br>
+        <span>UMA HISTÓRIA.</span>
+      </h2>
+
+      <p class="section-text">
+        Toda grande história começa com uma ideia. A Corrida da Louça
+        nasceu em 2024, da vontade de criar algo diferente para o
+        esporte em Campo Largo: um evento que unisse pessoas,
+        valorizasse a cidade e mostrasse a força da corrida de rua.
+      </p>
+
+      <p class="section-text">
+        O que começou como um projeto se transformou em realidade.
+        Com planejamento, dedicação e muito trabalho, aquela ideia
+        ganhou forma e encontrou espaço no calendário esportivo
+        da cidade.
+      </p>
+
+      <p class="section-text">
+        Mais do que organizar uma prova, o objetivo sempre foi
+        proporcionar experiências, criar memórias e aproximar
+        pessoas por meio do esporte.
+      </p>
+
+    </div>
+
+    <div class="intro-image reveal">
+      <img src="foto1.jpeg" alt="Equipe organizadora da Corrida da Louça">
+      <div class="image-caption">Feita por quem corre.</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+
+  <div class="container">
+
+    <div class="manifesto-content reveal">
+
+      <div class="section-label">Nossa essência</div>
+
+      <h2>
+        NÃO É APENAS<br>
+        SOBRE CHEGAR<br>
+        <span>À LINHA DE CHEGADA.</span>
+      </h2>
+
+      <p>
+        É sobre cada pessoa que decide começar. Sobre quem supera
+        seus próprios limites, sobre quem incentiva, apoia e acredita.
+        É sobre construir algo que permaneça muito além de um dia
+        de evento. Essa é a essência da Corrida da Louça.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TRAJETÓRIA -->
+<section class="timeline-section" id="trajetoria">
+
+  <div class="container">
+
+    <div class="timeline-header reveal">
+
+      <div class="section-label">Nossa caminhada</div>
+
+      <h2 class="section-title">
+        UMA TRAJETÓRIA<br>
+        <span>EM MOVIMENTO.</span>
+      </h2>
+
+      <p class="section-text" style="margin-top:22px">
+        Cada edição representa um novo capítulo. Uma evolução
+        construída com dedicação, experiência e a participação
+        de todos que acreditam no projeto.
+      </p>
+
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-year">2024</div>
+
+        <h3>O nascimento de uma ideia</h3>
+
+        <p>
+          Nasce o projeto da Corrida da Louça. Uma proposta de
+          transformar uma ideia em um evento esportivo com identidade
+          própria, valorizando Campo Largo e a cultura local.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-year">2025</div>
+
+        <h3>A primeira edição — o sonho se torna realidade</h3>
+
+        <p>
+          No dia 25 de maio de 2025, o Parque Newton Puppi recebeu
+          a primeira edição da Corrida da Louça. Foram 5 quilômetros
+          de percurso, atletas, emoção e uma experiência que marcou
+          o início de uma história.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-year">2026</div>
+
+        <h3>A segunda edição — um novo capítulo</h3>
+
+        <p>
+          Em 24 de maio de 2026, a Corrida da Louça voltou ainda
+          maior. Com provas de 5 km e 10 km, novas experiências,
+          estrutura ampliada e uma comunidade cada vez mais presente.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-year">FUTURO</div>
+
+        <h3>Uma história que continua</h3>
+
+        <p>
+          O próximo capítulo ainda está sendo escrito. Novas ideias,
+          novos desafios e a mesma vontade de fazer a diferença
+          por meio do esporte.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ORGANIZADORES -->
+<section class="organizers" id="organizadores">
+
+  <div class="container organizers-grid">
+
+    <div class="organizers-photo reveal">
+      <img src="foto1.jpeg" alt="Organizadores da Corrida da Louça">
+    </div>
+
+    <div class="organizers-content reveal">
+
+      <div class="section-label">Por trás do projeto</div>
+
+      <h2 class="section-title">
+        FEITA POR<br>
+        QUEM <span>VIVE</span><br>
+        A CORRIDA.
+      </h2>
+
+      <p class="section-text">
+        A Corrida da Louça é organizada por pessoas que conhecem
+        a corrida de perto. Pessoas que entendem o que existe
+        por trás de cada prova: planejamento, dedicação,
+        responsabilidade e paixão pelo esporte.
+      </p>
+
+      <p class="section-text">
+        Vinicius Garrett, Caio Lima e Gabriel Freitas fazem parte
+        dessa construção. Mais do que idealizar e organizar um evento,
+        acreditam no potencial do esporte para conectar pessoas
+        e transformar experiências.
+      </p>
+
+      <div class="organizers-quote">
+        "Organização feita por quem corre, por quem vive
+        a corrida e acredita no que ela pode proporcionar."
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- INTERATIVIDADE -->
+<section class="interactive-section">
+
+  <div class="container">
+
+    <div class="interactive-box reveal">
+
+      <div class="section-label">Por trás de cada edição</div>
+
+      <h2 class="section-title">
+        VOCÊ CONHECE<br>
+        NOSSA <span>HISTÓRIA?</span>
+      </h2>
+
+      <p class="interactive-description">
+        Existem detalhes que fazem a Corrida da Louça ser especial.
+        Descubra um pouco mais sobre nossa trajetória.
+      </p>
+
+      <div class="fact-card" id="factCard">
+
+        <div class="fact-icon" id="factIcon">💡</div>
+
+        <h3 id="factTitle">
+          Tudo começou em 2024
+        </h3>
+
+        <p id="factText">
+          A Corrida da Louça nasceu de uma ideia:
+          criar um evento esportivo diferente, com identidade
+          própria e valorização de Campo Largo.
+        </p>
+
+        <button class="fact-button" id="factButton">
+          DESCOBRIR OUTRA CURIOSIDADE ↗
+        </button>
+
+      </div>
+
+      <div class="fact-progress">
+
+        <span id="factNumber">01 / 05</span>
+
+        <div class="fact-progress-line">
+          <div id="factProgressBar"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROPÓSITO -->
+<section class="values" id="valores">
+
+  <div class="container">
+
+    <div class="values-heading reveal">
+
+      <div class="section-label">Muito além do percurso</div>
+
+      <h2 class="section-title">
+        O QUE NOS <span>MOVE.</span>
+      </h2>
+
+    </div>
+
+    <div class="values-grid">
+
+      <div class="value-card reveal">
+        <div class="value-number">01</div>
+        <h3>Esporte</h3>
+        <p>
+          Incentivar a prática esportiva, promover saúde e mostrar
+          que cada passo representa uma conquista.
+        </p>
+      </div>
+
+      <div class="value-card reveal">
+        <div class="value-number">02</div>
+        <h3>Comunidade</h3>
+        <p>
+          Aproximar pessoas, reunir atletas e fortalecer a conexão
+          entre o esporte e Campo Largo.
+        </p>
+      </div>
+
+      <div class="value-card reveal">
+        <div class="value-number">03</div>
+        <h3>Identidade</h3>
+        <p>
+          Construir um evento com personalidade própria, valorizando
+          a história e as características da nossa cidade.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ENCERRAMENTO -->
+<section class="cta" id="contato">
+
+  <div class="container reveal">
+
+    <div class="section-label" style="color:#79b7ff">
+      A história continua
+    </div>
+
+    <h2>
+      CADA PASSO<br>
+      <span>FAZ HISTÓRIA.</span>
+    </h2>
+
+    <p>
+      A Corrida da Louça é feita por muitas mãos, muitos passos
+      e uma vontade em comum: continuar construindo algo especial.
+    </p>
+
+    <a href="#inicio" class="btn-primary">
+      VOLTAR AO INÍCIO ↑
+    </a>
+
+  </div>
+
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div>
+
+        <a href="#inicio" class="footer-logo">
+          <img src="logo.png" alt="Corrida da Louça">
+        </a>
+
+        <p class="footer-description">
+          Uma história construída por quem corre,
+          por quem vive e acredita no esporte.
+          Campo Largo — Paraná.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+        <a href="#historia">História</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#organizadores">Organizadores</a>
+        <a href="#valores">Propósito</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Corrida da Louça. Todos os direitos reservados.</span>
+      <span>FEITA POR QUEM CORRE.</span>
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+
+// PRELOADER
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+  }, 700);
+});
+
+
+// MENU MOBILE
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+
+  menuBtn.textContent =
+    navLinks.classList.contains('open') ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.textContent = '☰';
+  });
+});
+
+
+// HEADER AO ROLAR
+
+const header = document.getElementById('header');
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+
+// ANIMAÇÕES AO ROLAR
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('active');
+
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+
+// CURIOSIDADES INTERATIVAS
+
+const facts = [
+
+  {
+    icon: "💡",
+    title: "Tudo começou em 2024",
+    text: "A Corrida da Louça nasceu de uma ideia: criar um evento esportivo diferente, com identidade própria e valorização de Campo Largo."
+  },
+
+  {
+    icon: "🏁",
+    title: "A primeira largada",
+    text: "Em 25 de maio de 2025, o Parque Newton Puppi recebeu a primeira edição, com um percurso de 5 quilômetros."
+  },
+
+  {
+    icon: "🏆",
+    title: "Uma segunda edição ainda maior",
+    text: "Em 24 de maio de 2026, o evento voltou com percursos de 5 e 10 quilômetros."
+  },
+
+  {
+    icon: "☕",
+    title: "Uma identidade diferente",
+    text: "A xícara representa a personalidade da Corrida da Louça e a conexão do evento com a identidade de Campo Largo."
+  },
+
+  {
+    icon: "🚀",
+    title: "O futuro continua",
+    text: "Novas ideias, novos desafios e a vontade de continuar construindo uma história importante para o esporte."
+  }
+
+];
+
+let currentFact = 0;
+
+const factCard = document.getElementById('factCard');
+
+function nextFact() {
+
+  currentFact = (currentFact + 1) % facts.length;
+
+  const fact = facts[currentFact];
+
+  factCard.style.opacity = '0';
+  factCard.style.transform = 'translateY(15px)';
+
+  setTimeout(() => {
+
+    document.getElementById('factIcon').textContent = fact.icon;
+
+    document.getElementById('factTitle').textContent = fact.title;
+
+    document.getElementById('factText').textContent = fact.text;
+
+    document.getElementById('factNumber').textContent =
+      String(currentFact + 1).padStart(2, '0') + ' / 05';
+
+    document.getElementById('factProgressBar').style.width =
+      ((currentFact + 1) / facts.length * 100) + '%';
+
+    factCard.style.opacity = '1';
+    factCard.style.transform = 'translateY(0)';
+
+  }, 250);
+
+}
+
+document.getElementById('factButton').addEventListener('click', nextFact);
+
+
+// PARALLAX DA CAPA
+
+const hero = document.querySelector('.hero');
+
+window.addEventListener('scroll', () => {
+
+  const scroll = window.scrollY;
+
+  if (scroll < 700) {
+    hero.style.backgroundPositionY = (35 + scroll * 0.035) + '%';
+  }
+
+});
+
+</script>
+
+</body>
+</html>
